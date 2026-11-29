@@ -10,6 +10,14 @@ Rackonaut is a **final-round project for RobotHack 2026 in Riga, Latvia**, built
 
 **[Watch the RobotHack 2026 project video on YouTube](https://www.youtube.com/watch?v=fSfK3Pa4xw8)**
 
+## My contribution
+
+I led system integration and built the warehouse simulation, visual inspection pipeline,
+and operator workflows. I also implemented the LiDAR survey and digital twin.
+
+The reference drone registered **11/11 inspection locations** during warehouse calibration
+in Gazebo. [Calibration report](docs/FULL_WAREHOUSE_CALIBRATION.md) · [Recorded locations](docs/full-warehouse-calibration-evidence/verified-survey/photos.json)
+
 ![Gazebo Fortress overview of the open-aisle warehouse, rack layout and suspended flight corridor](docs/open-aisle-evidence/01-warehouse.png)
 
 *The open-aisle warehouse in Gazebo Fortress. The X3 and reference models share this environment. [Open-aisle X3 startup evidence](docs/open-aisle-evidence/x3-startup.json)*
@@ -124,13 +132,9 @@ These measurements come from distinct recorded trials.
 
 The release checks cover the ROS build and tests, backend and importer tests, HTTP, SDF, archive integrity and documentation. Recorded flights have their original revision and evidence. [Release checks](docs/RELEASE_VALIDATION.md) · [GitHub Actions](https://github.com/Adiksoon/rackonaut/actions/workflows/contract-tests.yml)
 
-## My contribution
-
-**Adrian Zygarowski (`Adiksoon`).** I led system integration and built the warehouse simulation, the camera-based inventory inspection pipeline, and the Mock SAP and Control Center workflows. I also implemented and validated the multi-sortie LiDAR survey and the digital twin it produces. [Integrated system](docs/FULL_SYSTEM_INTEGRATION.md) · [Survey and validation](docs/FULL_WAREHOUSE_CALIBRATION.md)
+## Team onboarding
 
 The X3 drone integration and standalone CSV importer are credited in the [contribution record](docs/TEAM_TASKS.md). See also the [third-party and tool attribution](docs/ATTRIBUTION.md).
-
-### Team onboarding
 
 [Robotics onboarding](docs/onboarding/ADRIAN.md) · [Drone onboarding](docs/onboarding/MICHAL.md) · [Dashboard onboarding](docs/onboarding/DASHBOARD.md)
 
