@@ -4,11 +4,11 @@
 
 **Less time. Less effort. More control.**
 
-An autonomous warehouse inspection prototype built with ROS 2 and Gazebo Fortress, combining LiDAR-based localization, visual inspection, digital twin reconstruction and inventory discrepancy detection.
+Rackonaut is a **final-round project for RobotHack 2026 in Riga, Latvia**, built for the automated warehouse inventory and quality inspection challenge. It uses ROS 2 and Gazebo Fortress to simulate autonomous drone inspections, combining LiDAR-based localization, visual inspection, digital twin reconstruction and inventory discrepancy detection.
 
-Rackonaut is an integrated simulation prototype for **RobotHack 2026**, addressing the automated warehouse inventory and quality inspection challenge. [Judge's guide](docs/JUDGES_GUIDE.md) · [Run the demo](docs/GETTING_STARTED.md) · [Gallery](docs/GALLERY.md) · [Technical documentation](docs/README.md)
+[Judge's guide](docs/JUDGES_GUIDE.md) · [Run the demo](docs/GETTING_STARTED.md) · [Gallery](docs/GALLERY.md) · [Technical documentation](docs/README.md)
 
-**[Watch our RobotHack 2026 project video on YouTube](https://www.youtube.com/watch?v=fSfK3Pa4xw8)**
+**[Watch the RobotHack 2026 project video on YouTube](https://www.youtube.com/watch?v=fSfK3Pa4xw8)**
 
 ![Gazebo Fortress overview of the open-aisle warehouse, rack layout and suspended flight corridor](docs/open-aisle-evidence/01-warehouse.png)
 
@@ -18,7 +18,7 @@ Rackonaut is an integrated simulation prototype for **RobotHack 2026**, addressi
 
 A warehouse can show stock in its management system while a shelf is empty, a pallet is in the wrong location, or a carton is visibly damaged. Physically checking those discrepancies takes time. Supervisors need to see where to look, what the camera observed, and which findings need a human decision.
 
-## Our solution
+## How it works
 
 **Warehouse calibration → Digital Twin → Mission planning → Autonomous inspection → Inventory comparison → Actionable results**
 
@@ -33,7 +33,7 @@ A survey collects LiDAR measurements and teaches shelf locations from camera fra
 
 | Capability | What Rackonaut does |
 | --- | --- |
-| Warehouse calibration | Records LiDAR–IMU SLAM, synchronized location photos and separately approved dock-to-dock sorties. Saves a sealed archive with file integrity checks. [Calibration and archive](docs/FULL_WAREHOUSE_CALIBRATION.md) |
+| Warehouse calibration | Records LiDAR-IMU SLAM, synchronized location photos and separately approved dock-to-dock sorties. Saves a sealed archive with file integrity checks. [Calibration and archive](docs/FULL_WAREHOUSE_CALIBRATION.md) |
 | Digital Twin | Shows measured point clouds, fitted rack rows, taught locations and validated route geometry. [Reconstruction evidence](docs/full-warehouse-calibration-evidence/verified-survey/twin-validation.json) |
 | Mission planning and flight | Plans selected locations or an inventory route. Safety manages zone reservations, Collision Prevention checks onboard LiDAR clearance, and Recovery handles guarded return when authorized. [Mission and recovery evidence](docs/AUTONOMOUS_RECOVERY.md) |
 | Energy management | Estimates route cost and reserve. With the verified X3 known-map profile, the drone can dock, charge and resume the same inspection. [Charging telemetry](docs/full-system-evidence/x3-known-inventory.json) |
@@ -46,7 +46,7 @@ A survey collects LiDAR measurements and teaches shelf locations from camera fra
 
 ```mermaid
 flowchart LR
-    Gazebo["Gazebo Fortress · warehouse, drone and dock"] <-->|"transport"| Bridge["ROS 2 · ROS–Gazebo bridge"]
+    Gazebo["Gazebo Fortress · warehouse, drone and dock"] <-->|"transport"| Bridge["ROS 2 · ROS-Gazebo bridge"]
     Bridge -->|"LiDAR and IMU"| Localization["Localization / SLAM"]
     Bridge -->|"LiDAR range data"| Collision["Collision Prevention"]
     Bridge -->|"presence measurements"| Safety["Safety Manager"]
@@ -124,15 +124,15 @@ These measurements come from distinct recorded trials.
 
 The release checks cover the ROS build and tests, backend and importer tests, HTTP, SDF, archive integrity and documentation. Recorded flights have their original revision and evidence. [Release checks](docs/RELEASE_VALIDATION.md) · [GitHub Actions](https://github.com/Adiksoon/rackonaut/actions/workflows/contract-tests.yml)
 
-## Team
+## My contribution
 
-- **Adrian Zygarowski** integrated the simulated warehouse, autonomy and protection modules, perception, Control Center and Mock SAP workflows. He implemented and validated the multi-sortie reference calibration and its Digital Twin.
-- **Michał** (`michalczaplinski5`) submitted the X3 model integration with camera, ROS bridges and frame setup, and contributed flight and localization acceptance work. [X3 contribution](https://github.com/Adiksoon/rackonaut/pull/7)
-- **Vahid Abdullayev** authored the CSV inventory importer, including templates, sample inputs and 54 regression tests. [CSV contribution](https://github.com/Adiksoon/rackonaut/pull/8)
+**Adrian Zygarowski (`Adiksoon`).** I led system integration and built the warehouse simulation, the camera-based inventory inspection pipeline, and the Mock SAP and Control Center workflows. I also implemented and validated the multi-sortie LiDAR survey and the digital twin it produces. [Integrated system](docs/FULL_SYSTEM_INTEGRATION.md) · [Survey and validation](docs/FULL_WAREHOUSE_CALIBRATION.md)
+
+The X3 drone integration and standalone CSV importer are credited in the [contribution record](docs/TEAM_TASKS.md). See also the [third-party and tool attribution](docs/ATTRIBUTION.md).
 
 ### Team onboarding
 
-[Contribution record and Git history](docs/TEAM_TASKS.md) · [Robotics onboarding](docs/onboarding/ADRIAN.md) · [Drone onboarding](docs/onboarding/MICHAL.md) · [Dashboard onboarding](docs/onboarding/DASHBOARD.md) · [Third-party notices](docs/ATTRIBUTION.md)
+[Robotics onboarding](docs/onboarding/ADRIAN.md) · [Drone onboarding](docs/onboarding/MICHAL.md) · [Dashboard onboarding](docs/onboarding/DASHBOARD.md)
 
 ## Limitations & roadmap
 
